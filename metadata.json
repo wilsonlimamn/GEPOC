@@ -1,0 +1,6 @@
+{
+  "name": "Portal GEPOQ",
+  "description": "Portal de Governança, Processos e Qualidade de TI para solicitação de revisão de normativos e envio de minutas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
