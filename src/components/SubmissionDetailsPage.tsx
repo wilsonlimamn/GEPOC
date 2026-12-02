@@ -17,6 +17,7 @@ import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import MailOutlinedIcon from '@mui/icons-material/MailOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import ArrowForwardOutlinedIcon from '@mui/icons-material/ArrowForwardOutlined';
+import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
 import { StatusSubmissao, Submissao, Usuario } from '../types/normativo';
 import { formatFileSize } from '../utils/formatters';
 import { STATUS_META } from '../data/statusMeta';
@@ -200,9 +201,9 @@ export default function SubmissionDetailsPage({
             >
               <Box
                 component="span"
-                className="tabular-nums"
                 sx={{
                   fontFamily: '"IBM Plex Mono", monospace',
+                  fontVariantNumeric: 'tabular-nums',
                   fontWeight: 600,
                   color: '#0F172A',
                 }}
@@ -210,7 +211,9 @@ export default function SubmissionDetailsPage({
                 {submissao.protocolo}
               </Box>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">Enviado em {submissao.dataEnvio}</span>
+              <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>
+                Enviado em {submissao.dataEnvio}
+              </Box>
               <span aria-hidden="true">·</span>
               <span>
                 Solicitante: {submissao.solicitante.nome} ({submissao.solicitante.email})
@@ -280,9 +283,9 @@ export default function SubmissionDetailsPage({
               </Typography>
               <Typography
                 variant="h6"
-                className="tabular-nums"
                 sx={{
                   fontFamily: '"IBM Plex Mono", monospace',
+                  fontVariantNumeric: 'tabular-nums',
                   fontWeight: 600,
                   color: '#0F172A',
                 }}
@@ -336,9 +339,9 @@ export default function SubmissionDetailsPage({
               </Typography>
               <Typography
                 variant="body1"
-                className="tabular-nums"
                 sx={{
                   fontFamily: '"IBM Plex Mono", monospace',
+                  fontVariantNumeric: 'tabular-nums',
                   fontWeight: 600,
                   color: '#0F172A',
                 }}
@@ -353,8 +356,7 @@ export default function SubmissionDetailsPage({
               </Typography>
               <Typography
                 variant="body2"
-                className="tabular-nums"
-                sx={{ color: '#0F172A', fontWeight: 500 }}
+                sx={{ color: '#0F172A', fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}
               >
                 {submissao.dataEnvio}
               </Typography>
@@ -387,35 +389,70 @@ export default function SubmissionDetailsPage({
                 p: 2,
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.75,
+                justifyContent: 'space-between',
+                flexWrap: { xs: 'wrap', sm: 'nowrap' },
+                gap: 2,
               }}
             >
-              <Box
-                sx={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: '8px',
-                  backgroundColor: '#EFF6FF',
-                  color: '#1D4ED8',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <DescriptionOutlinedIcon fontSize="small" />
-              </Box>
-              <Box sx={{ minWidth: 0 }}>
-                <Typography
-                  variant="body2"
-                  sx={{ fontWeight: 600, color: '#0F172A', wordBreak: 'break-word' }}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.75, minWidth: 0 }}>
+                <Box
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    borderRadius: '8px',
+                    backgroundColor: '#EFF6FF',
+                    color: '#1D4ED8',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    flexShrink: 0,
+                  }}
                 >
-                  {submissao.arquivo.nome}
-                </Typography>
-                <Typography variant="caption" className="tabular-nums" sx={{ color: '#64748B' }}>
-                  Tamanho: {formatFileSize(submissao.arquivo.tamanho)}
-                </Typography>
+                  <DescriptionOutlinedIcon fontSize="small" />
+                </Box>
+                <Box sx={{ minWidth: 0 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ fontWeight: 600, color: '#0F172A', wordBreak: 'break-word' }}
+                  >
+                    {submissao.arquivo.nome}
+                  </Typography>
+                  {submissao.arquivo.tamanho > 0 && (
+                    <Typography
+                      variant="caption"
+                      sx={{ color: '#64748B', fontVariantNumeric: 'tabular-nums' }}
+                    >
+                      Tamanho: {formatFileSize(submissao.arquivo.tamanho)}
+                    </Typography>
+                  )}
+                </Box>
               </Box>
+
+              {submissao.arquivo.url &&
+                !/^\s*(javascript|vbscript|data):/i.test(submissao.arquivo.url) && (
+                  <Button
+                    component="a"
+                    href={submissao.arquivo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    variant="outlined"
+                    size="small"
+                    startIcon={<DownloadOutlinedIcon fontSize="small" />}
+                    sx={{
+                      minHeight: 36,
+                      borderColor: '#CBD5E1',
+                      color: '#1D4ED8',
+                      backgroundColor: '#FFFFFF',
+                      flexShrink: 0,
+                      '&:hover': {
+                        borderColor: '#1D4ED8',
+                        backgroundColor: '#EFF6FF',
+                      },
+                    }}
+                  >
+                    Baixar minuta
+                  </Button>
+                )}
             </Box>
           </Box>
 
@@ -538,7 +575,7 @@ export default function SubmissionDetailsPage({
                           {entry.quem}
                         </Box>
                         <span aria-hidden="true">·</span>
-                        <Box component="span" className="tabular-nums">
+                        <Box component="span" sx={{ fontVariantNumeric: 'tabular-nums' }}>
                           {entry.quando}
                         </Box>
                       </Box>
@@ -572,8 +609,11 @@ export default function SubmissionDetailsPage({
             {bizagiReminder} informando o protocolo{' '}
             <Box
               component="span"
-              className="tabular-nums"
-              sx={{ fontFamily: '"IBM Plex Mono", monospace', fontWeight: 600 }}
+              sx={{
+                fontFamily: '"IBM Plex Mono", monospace',
+                fontVariantNumeric: 'tabular-nums',
+                fontWeight: 600,
+              }}
             >
               {submissao.protocolo}
             </Box>

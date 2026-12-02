@@ -118,9 +118,9 @@ export default function ConfirmationScreen({
                 </Typography>
                 <Typography
                   variant="h6"
-                  className="tabular-nums"
                   sx={{
                     fontFamily: '"IBM Plex Mono", monospace',
+                    fontVariantNumeric: 'tabular-nums',
                     fontWeight: 600,
                     fontSize: '1.05rem',
                     color: '#0F172A',
@@ -178,8 +178,11 @@ export default function ConfirmationScreen({
               Informe o protocolo{' '}
               <Box
                 component="span"
-                className="tabular-nums"
-                sx={{ fontFamily: '"IBM Plex Mono", monospace', fontWeight: 600 }}
+                sx={{
+                  fontFamily: '"IBM Plex Mono", monospace',
+                  fontVariantNumeric: 'tabular-nums',
+                  fontWeight: 600,
+                }}
               >
                 {submissao.protocolo}
               </Box>{' '}
@@ -220,9 +223,9 @@ export default function ConfirmationScreen({
                 </Typography>
                 <Typography
                   variant="body2"
-                  className="tabular-nums"
                   sx={{
                     fontFamily: '"IBM Plex Mono", monospace',
+                    fontVariantNumeric: 'tabular-nums',
                     fontWeight: 600,
                     color: '#0F172A',
                     mt: 0.25,
@@ -238,7 +241,10 @@ export default function ConfirmationScreen({
                 </Typography>
                 <Typography variant="body2" sx={{ fontWeight: 500, color: '#0F172A', mt: 0.25 }}>
                   {submissao.arquivo.nome}{' '}
-                  <Box component="span" className="tabular-nums" sx={{ color: '#64748B' }}>
+                  <Box
+                    component="span"
+                    sx={{ color: '#64748B', fontVariantNumeric: 'tabular-nums' }}
+                  >
                     ({formatFileSize(submissao.arquivo.tamanho)})
                   </Box>
                 </Typography>
@@ -250,8 +256,7 @@ export default function ConfirmationScreen({
                 </Typography>
                 <Typography
                   variant="body2"
-                  className="tabular-nums"
-                  sx={{ color: '#0F172A', mt: 0.25 }}
+                  sx={{ color: '#0F172A', mt: 0.25, fontVariantNumeric: 'tabular-nums' }}
                 >
                   {submissao.dataEnvio} · {submissao.solicitante.nome} ({submissao.solicitante.email})
                 </Typography>

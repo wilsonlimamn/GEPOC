@@ -4,7 +4,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import { Box, CircularProgress, CssBaseline, ThemeProvider } from '@mui/material';
+import { Box, CircularProgress, ScopedCssBaseline, ThemeProvider } from '@mui/material';
 import { gepoqTheme } from './theme';
 import Layout from './components/Layout';
 import NormativoForm from './components/NormativoForm';
@@ -97,26 +97,45 @@ export default function App() {
   if (!currentUser) {
     return (
       <ThemeProvider theme={gepoqTheme}>
-        <CssBaseline />
-        <Box
+        <ScopedCssBaseline
+          className="gepoq-root"
           sx={{
-            minHeight: '100vh',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
             backgroundColor: '#F8FAFC',
+            color: '#0F172A',
+            fontFamily: '"Public Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+            WebkitFontSmoothing: 'antialiased',
+            MozOsxFontSmoothing: 'grayscale',
           }}
         >
-          <CircularProgress size={28} />
-        </Box>
+          <Box
+            sx={{
+              minHeight: 600,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: '#F8FAFC',
+            }}
+          >
+            <CircularProgress size={28} />
+          </Box>
+        </ScopedCssBaseline>
       </ThemeProvider>
     );
   }
 
   return (
     <ThemeProvider theme={gepoqTheme}>
-      <CssBaseline />
-      <Layout
+      <ScopedCssBaseline
+        className="gepoq-root"
+        sx={{
+          backgroundColor: '#F8FAFC',
+          color: '#0F172A',
+          fontFamily: '"Public Sans", -apple-system, BlinkMacSystemFont, sans-serif',
+          WebkitFontSmoothing: 'antialiased',
+          MozOsxFontSmoothing: 'grayscale',
+        }}
+      >
+        <Layout
         user={currentUser}
         availableRoles={availableRoles}
         onChangeProfile={(role) => void handleProfileChange(role)}
@@ -176,7 +195,8 @@ export default function App() {
           ))}
 
         {activeView === 'diretrizes' && <GuidelinesView />}
-      </Layout>
+        </Layout>
+      </ScopedCssBaseline>
     </ThemeProvider>
   );
 }

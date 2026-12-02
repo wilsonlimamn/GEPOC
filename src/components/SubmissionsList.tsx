@@ -228,8 +228,12 @@ export default function SubmissionsList({
 
           <Typography
             variant="caption"
-            className="tabular-nums"
-            sx={{ color: '#64748B', fontWeight: 500, whiteSpace: 'nowrap' }}
+            sx={{
+              color: '#64748B',
+              fontWeight: 500,
+              whiteSpace: 'nowrap',
+              fontVariantNumeric: 'tabular-nums',
+            }}
           >
             {filteredSubmissions.length}{' '}
             {filteredSubmissions.length === 1 ? 'solicitação' : 'solicitações'}
@@ -272,9 +276,9 @@ export default function SubmissionsList({
                         {row.titulo}
                       </TableCell>
                       <TableCell
-                        className="tabular-nums"
                         sx={{
                           fontFamily: '"IBM Plex Mono", monospace',
+                          fontVariantNumeric: 'tabular-nums',
                           color: '#334155',
                           whiteSpace: 'nowrap',
                         }}
@@ -282,15 +286,18 @@ export default function SubmissionsList({
                         {row.versao}
                       </TableCell>
                       <TableCell
-                        className="tabular-nums"
-                        sx={{ color: '#475569', whiteSpace: 'nowrap' }}
+                        sx={{
+                          color: '#475569',
+                          whiteSpace: 'nowrap',
+                          fontVariantNumeric: 'tabular-nums',
+                        }}
                       >
                         {row.dataEnvio}
                       </TableCell>
                       <TableCell
-                        className="tabular-nums"
                         sx={{
                           fontFamily: '"IBM Plex Mono", monospace',
+                          fontVariantNumeric: 'tabular-nums',
                           fontWeight: 600,
                           color: '#0F172A',
                           whiteSpace: 'nowrap',

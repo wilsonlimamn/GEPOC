@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AppBar,
   Avatar,
@@ -61,6 +61,7 @@ export default function Layout({
   const { activeView, selectedProtocolLabel, navigateTo } = useNavigation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuAnchor, setUserMenuAnchor] = useState<null | HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
   const canAccessAnalysisPanel =
     user.role === 'Analista GEPOQ' || user.role === 'Administrador';
@@ -224,11 +225,11 @@ export default function Layout({
                   {typeof item.count === 'number' && (
                     <Typography
                       component="span"
-                      className="tabular-nums"
                       sx={{
                         fontSize: '0.75rem',
                         fontWeight: 600,
                         fontFamily: '"IBM Plex Mono", monospace',
+                        fontVariantNumeric: 'tabular-nums',
                         color: isSelected ? '#1D4ED8' : '#64748B',
                         ml: 1,
                       }}
@@ -273,25 +274,77 @@ export default function Layout({
 
   return (
     <Box
+      ref={containerRef}
       sx={{
         display: 'flex',
-        minHeight: '100vh',
+        minHeight: 600,
+        position: 'relative',
         backgroundColor: '#F8FAFC',
+        overflowX: 'hidden',
       }}
     >
-      {/* Top AppBar */}
-      <AppBar
-        position="fixed"
-        elevation={0}
+      {/* Mobile temporary drawer scoped inside container */}
+      <Drawer
+        variant="temporary"
+        open={mobileOpen}
+        onClose={handleDrawerToggle}
+        ModalProps={{
+          keepMounted: true,
+          disablePortal: true,
+          container: () => containerRef.current,
+        }}
         sx={{
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
-          ml: { md: `${DRAWER_WIDTH}px` },
-          backgroundColor: '#FFFFFF',
-          color: '#0F172A',
-          borderBottom: '1px solid #E2E8F0',
-          zIndex: (t) => t.zIndex.drawer + 1,
+          display: { xs: 'block', md: 'none' },
+          position: 'absolute',
+          '& .MuiBackdrop-root': {
+            position: 'absolute',
+          },
+          '& .MuiDrawer-paper': {
+            position: 'absolute',
+            boxSizing: 'border-box',
+            width: DRAWER_WIDTH,
+            borderRight: '1px solid #E2E8F0',
+          },
         }}
       >
+        {drawerContent}
+      </Drawer>
+
+      {/* Desktop sidebar positioned statically inside container */}
+      <Box
+        component="nav"
+        aria-label="Menu lateral"
+        sx={{
+          display: { xs: 'none', md: 'block' },
+          width: DRAWER_WIDTH,
+          flexShrink: 0,
+          borderRight: '1px solid #E2E8F0',
+          backgroundColor: '#FFFFFF',
+        }}
+      >
+        {drawerContent}
+      </Box>
+
+      {/* Right Column: Static AppBar + Main Content + Footer */}
+      <Box
+        sx={{
+          flexGrow: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          minWidth: 0,
+          minHeight: 600,
+        }}
+      >
+        {/* Top AppBar */}
+        <AppBar
+          position="static"
+          elevation={0}
+          sx={{
+            backgroundColor: '#FFFFFF',
+            color: '#0F172A',
+            borderBottom: '1px solid #E2E8F0',
+          }}
+        >
         <Toolbar
           sx={{
             minHeight: 64,
@@ -357,27 +410,40 @@ export default function Layout({
 
           {/* Right zone: Profile selector + Mock user */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 2 }, flexShrink: 0 }}>
-            <FormControl size="small" sx={{ minWidth: { xs: 136, sm: 168 } }}>
-              <InputLabel id="header-profile-selector-label">Perfil</InputLabel>
-              <Select
-                labelId="header-profile-selector-label"
-                id="header-profile-selector"
-                value={user.role}
-                label="Perfil"
-                onChange={(e) => onChangeProfile(e.target.value as UserProfileRole)}
+            {availableRoles.length > 1 ? (
+              <FormControl size="small" sx={{ minWidth: { xs: 136, sm: 168 } }}>
+                <InputLabel id="header-profile-selector-label">Perfil</InputLabel>
+                <Select
+                  labelId="header-profile-selector-label"
+                  id="header-profile-selector"
+                  value={user.role}
+                  label="Perfil"
+                  onChange={(e) => onChangeProfile(e.target.value as UserProfileRole)}
+                  sx={{
+                    fontSize: '0.8125rem',
+                    fontWeight: 600,
+                    backgroundColor: '#F8FAFC',
+                  }}
+                >
+                  {availableRoles.map((roleOption) => (
+                    <MenuItem key={roleOption} value={roleOption} sx={{ fontSize: '0.875rem' }}>
+                      {roleOption}
+                    </MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+            ) : (
+              <Typography
+                variant="body2"
                 sx={{
-                  fontSize: '0.8125rem',
-                  fontWeight: 600,
-                  backgroundColor: '#F8FAFC',
+                  color: '#475569',
+                  fontWeight: 500,
+                  whiteSpace: 'nowrap',
                 }}
               >
-                {availableRoles.map((roleOption) => (
-                  <MenuItem key={roleOption} value={roleOption} sx={{ fontSize: '0.875rem' }}>
-                    {roleOption}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
+                {user.role}
+              </Typography>
+            )}
 
             <Box
               component="button"
@@ -517,60 +583,8 @@ export default function Layout({
         </Toolbar>
       </AppBar>
 
-      {/* Sidebar Drawer */}
       <Box
-        component="nav"
-        aria-label="Menu lateral"
-        sx={{ width: { md: DRAWER_WIDTH }, flexShrink: { md: 0 } }}
-      >
-        <Drawer
-          variant="temporary"
-          open={mobileOpen}
-          onClose={handleDrawerToggle}
-          ModalProps={{ keepMounted: true }}
-          sx={{
-            display: { xs: 'block', md: 'none' },
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: DRAWER_WIDTH,
-              borderRight: '1px solid #E2E8F0',
-            },
-          }}
-        >
-          {drawerContent}
-        </Drawer>
-
-        <Drawer
-          variant="permanent"
-          open
-          sx={{
-            display: { xs: 'none', md: 'block' },
-            '& .MuiDrawer-paper': {
-              boxSizing: 'border-box',
-              width: DRAWER_WIDTH,
-              borderRight: '1px solid #E2E8F0',
-            },
-          }}
-        >
-          {drawerContent}
-        </Drawer>
-      </Box>
-
-      {/* Main Content + Footer */}
-      <Box
-        sx={{
-          flexGrow: 1,
-          display: 'flex',
-          flexDirection: 'column',
-          minWidth: 0,
-          minHeight: '100vh',
-          width: { md: `calc(100% - ${DRAWER_WIDTH}px)` },
-        }}
-      >
-        <Toolbar sx={{ minHeight: 64 }} />
-
-        <Box
-          component="main"
+        component="main"
           sx={{
             flexGrow: 1,
             width: '100%',

@@ -91,9 +91,9 @@ export default function StatusUpdateDialog({
         <DialogTitle sx={{ pb: 1.5 }}>
           <Typography
             variant="caption"
-            className="tabular-nums"
             sx={{
               fontFamily: '"IBM Plex Mono", monospace',
+              fontVariantNumeric: 'tabular-nums',
               color: '#1D4ED8',
               fontWeight: 600,
               display: 'block',

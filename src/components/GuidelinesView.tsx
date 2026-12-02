@@ -64,9 +64,9 @@ export default function GuidelinesView() {
                 <Box key={step.index} sx={{ display: 'flex', gap: 2 }}>
                   <Typography
                     variant="subtitle1"
-                    className="tabular-nums"
                     sx={{
                       fontFamily: '"IBM Plex Mono", monospace',
+                      fontVariantNumeric: 'tabular-nums',
                       fontWeight: 600,
                       color: '#1D4ED8',
                       flexShrink: 0,

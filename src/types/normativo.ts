@@ -22,6 +22,7 @@ export interface Usuario {
 export interface SubmissaoArquivo {
   nome: string;
   tamanho: number;
+  url?: string;
 }
 
 export interface SubmissaoSolicitante {

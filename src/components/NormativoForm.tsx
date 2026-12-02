@@ -418,8 +418,11 @@ export default function NormativoForm({ currentUser, onSubmitted }: NormativoFor
                     </Typography>
                     <Typography
                       variant="caption"
-                      className="tabular-nums"
-                      sx={{ color: '#475569', display: 'block' }}
+                      sx={{
+                        color: '#475569',
+                        display: 'block',
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
                     >
                       {formatFileSize(arquivo.size)} · Arquivo Word validado
                     </Typography>
